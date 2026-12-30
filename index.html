@@ -7,100 +7,90 @@
 <title>VoyageDiesel</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root{
     color-scheme:dark;
-    --bg:#0A0A0A; --panel:#150506; --red:#FF2A2A; --red-dark:#8A0F14;
-    --text:#F2E6E6; --dim:#B58C8C; --silver:#C9C9D1;
-    padding-top:env(safe-area-inset-top,0px);
-    padding-bottom:env(safe-area-inset-bottom,0px);
+    --ink:#0C0B0B; --paper:#EFE5D3; --red:#E8362D; --dim:#A99F90;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth; scroll-padding-top:90px; height:100%}
+  html{scroll-behavior:smooth; scroll-padding-top:72px}
   @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *{animation:none!important} }
   body{
-    margin:0; background:var(--bg); color:var(--text);
-    font-family:'VT323',monospace; font-size:22px; line-height:1.3;
-    background-image:linear-gradient(var(--bg),var(--bg));
+    margin:0; background:var(--ink); color:var(--paper);
+    font-family:'Courier Prime','Courier New',monospace; font-size:18px; line-height:1.6;
+    padding-bottom:env(safe-area-inset-bottom,0px);
   }
-  /* scanlines */
-  body::after{
-    content:""; position:fixed; inset:0; pointer-events:none; z-index:50;
-    background:repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0, rgba(0,0,0,0) 2px, rgba(0,0,0,.25) 3px);
+  /* ziarno jak na ksero */
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:40; opacity:.07;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   }
-  h1,h2,.px{font-family:'Press Start 2P',monospace; font-weight:400}
   a{color:inherit}
-  :focus-visible{outline:3px dashed var(--red); outline-offset:3px}
-  .wrap{max-width:900px; margin:0 auto; padding:0 20px}
+  :focus-visible{outline:3px solid var(--red); outline-offset:3px}
+  .wrap{max-width:1040px; margin:0 auto; padding:0 24px}
 
-  /* marquee */
-  .marquee{background:var(--red); color:#000; overflow:hidden; white-space:nowrap; border-bottom:4px solid #000; padding-top:env(safe-area-inset-top,0px)}
-  .marquee div{display:inline-block; padding:6px 0; animation:scroll 22s linear infinite; font-size:20px}
-  @keyframes scroll{from{transform:translateX(0)} to{transform:translateX(-50%)}}
+  /* pasek */
+  .ticker{background:var(--red); color:var(--ink); overflow:hidden; white-space:nowrap; padding-top:env(safe-area-inset-top,0px); font-weight:700; letter-spacing:.14em; font-size:14px}
+  .ticker div{display:inline-block; padding:7px 0; animation:tick 30s linear infinite}
+  @keyframes tick{to{transform:translateX(-50%)}}
 
-  /* nav */
-  nav{position:sticky; top:0; z-index:20; background:var(--bg); border-bottom:4px solid var(--red-dark)}
-  .navrow{max-width:900px; margin:0 auto; padding:12px 20px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap}
-  .brand{font-family:'Press Start 2P',monospace; font-size:12px; color:var(--red)}
-  .tabs{display:flex; gap:10px}
-  .tabs a{
-    font-family:'Press Start 2P',monospace; font-size:12px; text-decoration:none; padding:10px 14px;
-    background:var(--silver); color:#000;
-    border:3px solid; border-color:#fff #555 #555 #fff;
-  }
-  .tabs a:hover, .tabs a:focus-visible{background:var(--red); color:#000}
-  .tabs a:active{border-color:#555 #fff #fff #555}
+  nav{position:sticky; top:0; z-index:30; background:var(--ink); border-bottom:1px solid var(--paper)}
+  .navrow{max-width:1040px; margin:0 auto; padding:14px 24px; display:flex; justify-content:space-between; align-items:baseline; gap:16px}
+  .brand{font-family:'Alfa Slab One',serif; font-size:18px; letter-spacing:.02em}
+  .links{display:flex; gap:28px}
+  .links a{font-weight:700; letter-spacing:.12em; text-decoration:none; padding:4px 0; border-bottom:2px solid transparent; transition:border-color .15s ease, color .15s ease}
+  .links a:hover,.links a:focus-visible{color:var(--red); border-color:var(--red)}
 
   /* hero */
-  .hero{padding:56px 20px}
-  .hero-inner{max-width:900px; margin:0 auto; display:grid; grid-template-columns:1.2fr 1fr; gap:36px; align-items:center}
-  @media (max-width:720px){ .hero-inner{grid-template-columns:1fr} }
+  .hero{padding:56px 0 72px}
   .hero h1{
-    font-size:min(calc((100vw - 76px) * 0.042), 34px); line-height:1.25; color:var(--red);
-    text-shadow:4px 4px 0 var(--red-dark); white-space:nowrap;
+    margin:0; font-family:'Alfa Slab One',serif; font-weight:400; line-height:1; white-space:nowrap;
+    font-size:min(calc((100vw - 48px) / 8.6), 112px); letter-spacing:-.01em;
   }
-  .cursor{display:inline-block; width:.55em; height:.9em; background:var(--red); margin-left:6px; vertical-align:-.05em; animation:blink 1s steps(2) infinite}
-  @keyframes blink{50%{opacity:0}}
-  .hero p{color:var(--dim); margin-top:22px; max-width:32ch; font-size:24px}
-  @media (max-width:720px){ .hero h1{font-size:calc((100vw - 40px) * 0.075)} }
+  .hero h1 .d{color:var(--red)}
+  .hero-row{display:grid; grid-template-columns:1.1fr 1fr; gap:56px; align-items:start; margin-top:48px}
+  @media (max-width:760px){ .hero-row{grid-template-columns:1fr; gap:44px} }
+  .lede{border-top:2px solid var(--paper); padding-top:18px; max-width:38ch}
+  .lede small{display:block; color:var(--dim); letter-spacing:.16em; font-size:13px; margin-bottom:10px}
+  .lede p{margin:0; font-size:20px}
 
-  .photo-slot{
-    aspect-ratio:4/5; background:var(--panel); border:4px solid var(--red);
-    box-shadow:8px 8px 0 var(--red-dark); overflow:hidden;
-    display:flex; align-items:center; justify-content:center;
-    background-image:linear-gradient(45deg,#1a0708 25%,transparent 25%,transparent 75%,#1a0708 75%),
-                     linear-gradient(45deg,#1a0708 25%,transparent 25%,transparent 75%,#1a0708 75%);
-    background-size:24px 24px; background-position:0 0,12px 12px;
+  .print{position:relative; transform:rotate(-2deg); max-width:420px; justify-self:center; width:100%}
+  .frame{background:var(--paper); padding:14px 14px 44px; box-shadow:0 18px 40px rgba(0,0,0,.6)}
+  .photo-slot{aspect-ratio:4/5; background:#1b1918; display:flex; align-items:center; justify-content:center; overflow:hidden}
+  .photo-slot img{width:100%; height:100%; object-fit:cover; display:block; filter:contrast(1.08) saturate(.9)}
+  .photo-slot span{color:var(--dim); letter-spacing:.16em; font-size:14px; text-align:center; padding:20px}
+  .stamp{
+    position:absolute; right:-18px; bottom:-26px; width:104px; height:104px; border-radius:50%;
+    background:var(--red); color:var(--ink); border:3px solid var(--ink);
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    font-weight:700; font-size:12px; letter-spacing:.1em; line-height:1.3; transform:rotate(10deg);
   }
-  .photo-slot img{width:100%; height:100%; object-fit:cover; display:block; image-rendering:pixelated}
-  .photo-slot span{background:var(--bg); border:3px solid var(--red); padding:14px; text-align:center; color:var(--dim); margin:16px}
 
-  /* sections */
-  section.block{padding:56px 0}
-  .window{border:4px solid var(--red); background:var(--panel); box-shadow:8px 8px 0 var(--red-dark)}
-  .titlebar{
-    background:var(--red); color:#000; padding:8px 12px; display:flex; justify-content:space-between; align-items:center;
-    font-family:'Press Start 2P',monospace; font-size:11px;
-  }
-  .titlebar i{font-style:normal; background:var(--silver); border:2px solid #000; padding:0 6px}
-  .window .body{padding:24px}
-  .window h2{font-size:clamp(14px,3.2vw,20px); line-height:1.5; margin-bottom:14px; color:var(--text)}
-  .window p{color:var(--dim); margin:0; max-width:52ch; font-size:24px}
+  /* sekcje jako pasy */
+  .band{padding:88px 0}
+  .band.red{background:var(--red); color:var(--ink)}
+  .row{display:grid; grid-template-columns:200px 1fr; gap:40px; align-items:start}
+  @media (max-width:700px){ .row{grid-template-columns:1fr; gap:8px} }
+  .big{font-family:'Alfa Slab One',serif; font-size:clamp(96px,16vw,168px); line-height:.85}
+  .band.dark .big{color:var(--red)}
+  .band h2{font-family:'Alfa Slab One',serif; font-weight:400; font-size:clamp(26px,4.4vw,40px); line-height:1.15; margin:0 0 16px}
+  .band p{margin:0; max-width:52ch; font-size:19px}
+  .band.dark p{color:var(--dim)}
 
-  footer{padding:28px 20px 36px; text-align:center; color:var(--dim); border-top:4px solid var(--red-dark); font-size:20px}
+  footer{padding:28px 24px calc(36px + env(safe-area-inset-bottom,0px)); border-top:1px solid var(--paper); text-align:center; color:var(--dim); font-size:14px; letter-spacing:.14em}
 </style>
 </head>
 <body>
 
-<div class="marquee" aria-hidden="true">
-  <div>★ VOYAGEDIESEL ★ PROD. VANILAZ ★ VOYAGEDIESEL ★ PROD. VANILAZ ★ VOYAGEDIESEL ★ PROD. VANILAZ ★ VOYAGEDIESEL ★ PROD. VANILAZ ★&nbsp;</div>
+<div class="ticker" aria-hidden="true">
+  <div>PROD. VANILAZ &nbsp;✕&nbsp; VOYAGEDIESEL &nbsp;✕&nbsp; PROD. VANILAZ &nbsp;✕&nbsp; VOYAGEDIESEL &nbsp;✕&nbsp; PROD. VANILAZ &nbsp;✕&nbsp; VOYAGEDIESEL &nbsp;✕&nbsp; PROD. VANILAZ &nbsp;✕&nbsp; VOYAGEDIESEL &nbsp;✕&nbsp; PROD. VANILAZ &nbsp;✕&nbsp; VOYAGEDIESEL &nbsp;✕&nbsp; PROD. VANILAZ &nbsp;✕&nbsp; VOYAGEDIESEL &nbsp;✕&nbsp;</div>
 </div>
 
 <nav>
   <div class="navrow">
-    <span class="brand">VOYAGEDIESEL</span>
-    <div class="tabs">
+    <span class="brand">VoyageDiesel</span>
+    <div class="links">
       <a href="#section-a">A</a>
       <a href="#section-b">B</a>
       <a href="#section-c">C</a>
@@ -109,55 +99,57 @@
 </nav>
 
 <header class="hero">
-  <div class="hero-inner">
-    <div>
-      <h1>VoyageDiesel<span class="cursor" aria-hidden="true"></span></h1>
-      <p>Krótki opis tego, czym się zajmujesz. Jedno lub dwa zdania.</p>
-    </div>
-    <div class="photo-slot">
-      <!-- Podmień poniższy <span> na: <img src="twoje-zdjecie.jpg" alt="Opis zdjęcia"> -->
-      <span>[ MIEJSCE NA ZDJĘCIE ]</span>
+  <div class="wrap">
+    <h1><span class="v">Voyage</span><span class="d">Diesel</span></h1>
+    <div class="hero-row">
+      <div class="lede">
+        <small>PROD. VANILAZ</small>
+        <p>Krótki opis tego, czym się zajmujesz. Jedno lub dwa zdania.</p>
+      </div>
+      <div class="print">
+        <div class="frame">
+          <div class="photo-slot">
+            <!-- Podmień poniższy <span> na: <img src="twoje-zdjecie.jpg" alt="Opis zdjęcia"> -->
+            <span>[ MIEJSCE NA ZDJĘCIE ]</span>
+          </div>
+        </div>
+        <div class="stamp" aria-hidden="true">PROD.<br>VANILAZ</div>
+      </div>
     </div>
   </div>
 </header>
 
-<section class="block" id="section-a">
-  <div class="wrap">
-    <div class="window">
-      <div class="titlebar"><span>A.EXE</span><i>x</i></div>
-      <div class="body">
-        <h2>Tytuł sekcji A</h2>
-        <p>Tu wstawisz treść, którą chcesz pokazać po kliknięciu w zakładkę A.</p>
-      </div>
+<section class="band dark" id="section-a">
+  <div class="wrap row">
+    <div class="big">A</div>
+    <div>
+      <h2>Tytuł sekcji A</h2>
+      <p>Tu wstawisz treść, którą chcesz pokazać po kliknięciu w zakładkę A.</p>
     </div>
   </div>
 </section>
 
-<section class="block" id="section-b">
-  <div class="wrap">
-    <div class="window">
-      <div class="titlebar"><span>B.EXE</span><i>x</i></div>
-      <div class="body">
-        <h2>Tytuł sekcji B</h2>
-        <p>Tu wstawisz treść dla zakładki B.</p>
-      </div>
+<section class="band red" id="section-b">
+  <div class="wrap row">
+    <div class="big">B</div>
+    <div>
+      <h2>Tytuł sekcji B</h2>
+      <p>Tu wstawisz treść dla zakładki B.</p>
     </div>
   </div>
 </section>
 
-<section class="block" id="section-c">
-  <div class="wrap">
-    <div class="window">
-      <div class="titlebar"><span>C.EXE</span><i>x</i></div>
-      <div class="body">
-        <h2>Tytuł sekcji C</h2>
-        <p>Tu wstawisz treść dla zakładki C.</p>
-      </div>
+<section class="band dark" id="section-c">
+  <div class="wrap row">
+    <div class="big">C</div>
+    <div>
+      <h2>Tytuł sekcji C</h2>
+      <p>Tu wstawisz treść dla zakładki C.</p>
     </div>
   </div>
 </section>
 
-<footer>© 2026 VoyageDiesel</footer>
+<footer>© 2026 VOYAGEDIESEL &nbsp;·&nbsp; PROD. VANILAZ</footer>
 
 </body>
 </html>
